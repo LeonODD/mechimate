@@ -1,0 +1,20 @@
+{
+  "name": "mechimate-frontend",
+  "version": "1.0.0",
+  "description": "智启机电迎新小助手前端",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "marked": "^18.0.4",
+    "vue": "^3.4.21",
+    "vue-router": "^4.6.4"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue": "^4.6.2",
+    "vite": "^4.5.2"
+  }
+}

@@ -1,0 +1,64 @@
+# MechiMate 配置文件示例
+# 复制此文件为 application.yml 并填入您的实际配置
+
+server:
+  port: 8080
+
+spring:
+  application:
+    name: mechimate
+
+  datasource:
+    # 数据库配置
+    url: jdbc:mysql://localhost:3306/mechimate?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai
+    username: root
+    password: your_password_here
+    driver-class-name: com.mysql.cj.jdbc.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+        dialect: org.hibernate.dialect.MySQLDialect
+
+  security:
+    user:
+      # 管理后台用户名密码
+      name: admin
+      password: your_admin_password_here
+
+springdoc:
+  api-docs:
+    path: /api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+    enabled: true
+
+logging:
+  level:
+    com.example.mechimate: DEBUG
+    org.springframework.web: INFO
+    org.hibernate.SQL: DEBUG
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss.SSS} %-5level %logger{36} - %msg%n
+  charset:
+    console: UTF-8
+
+ai:
+  # 阿里云通义千问 API Key
+  # 获取地址: https://dashscope.console.aliyun.com/
+  api-key: your_api_key_here
+  model-url: https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions
+
+rag:
+  knowledge-base-path: knowledge_base
+  model: qwen-turbo
+  embedding-model: text-embedding-v1
+
+jwt:
+  # JWT 密钥，建议使用强随机字符串
+  secret: your_jwt_secret_key_here
+  expiration: 86400000
